@@ -1,0 +1,23 @@
+{
+  "name": "demoblaze-playwright-ts",
+  "version": "2.0.0",
+  "description": "DemoBlaze E2E Test Suite - TypeScript + Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0",
+    "allure-playwright": "^3.0.4",
+    "typescript": "^5.4.0"
+  }
+}
