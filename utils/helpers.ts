@@ -1,8 +1,8 @@
 import { Page } from '@playwright/test';
 
 /**
- * JS mein: @param {import('@playwright/test').Page} page
- * TS mein: seedha import karo aur type use karo — cleaner!
+ * In JS: @param {import('@playwright/test').Page} page
+ * In TS: import directly and use the type — cleaner!
  */
 
 export async function waitForNetworkIdle(page: Page): Promise<void> {
@@ -19,8 +19,8 @@ export async function dismissModal(page: Page): Promise<void> {
 }
 
 /**
- * Generic function with type parameter — TS ka powerful feature
- * JS mein ye possible nahi tha with full type safety
+ * Generic function with type parameter — TS powerful feature
+ * This wasn't possible in JS with full type safety
  */
 export async function retryAction(
   action: () => Promise<void>,

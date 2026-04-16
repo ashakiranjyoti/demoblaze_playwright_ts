@@ -32,10 +32,10 @@ export class CheckoutPage extends BasePage {
   }
 
   /**
-   * JS mein: fillForm(data) — koi type nahi
-   * TS mein: fillForm(data: CheckoutData) — exact shape enforce hoti hai
-   * Agar tum 'card' field miss karo → TypeScript error dega
-   */
+ * In JS: fillForm(data) — no types
+ * In TS: fillForm(data: CheckoutData) — exact shape is enforced
+ * If you miss the 'card' field → TypeScript will throw an error
+ */
   async fillForm(data: CheckoutData): Promise<void> {
     await this.nameInput.waitFor({ state: 'visible', timeout: 10000 });
 

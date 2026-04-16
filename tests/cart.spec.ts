@@ -8,7 +8,7 @@ import testData from '../utils/testData';
 test.describe.configure({ mode: 'serial' });
 
 test.describe('Cart Tests', () => {
-  // TS mein type annotations mandatory hain — JS mein optional tha
+  // Type annotations are mandatory in TS — they were optional in JS
   let page: Page;
   let loginPage: LoginPage;
   let cartPage: CartPage;

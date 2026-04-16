@@ -2,21 +2,21 @@ import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 /**
- * JS vs TS key differences yahan:
+ * JS vs TS key differences here:
  *
- * 1. Properties explicitly declare karne padte hain:
- *    JS:  constructor mein directly this.loginNavLink = ...
- *    TS:  pehle declare karo: loginNavLink: Locator;
- *         phir assign karo constructor mein
+ * 1. Properties must be explicitly declared:
+ *    JS:  directly in constructor: this.loginNavLink = ...
+ *    TS:  declare first: loginNavLink: Locator;
+ *         then assign in constructor
  *
- * 2. Locator type import karo @playwright/test se
+ * 2. Import Locator type from @playwright/test
  *
- * 3. Method return types explicit hote hain:
+ * 3. Method return types are explicit:
  *    JS:  async login(username, password) { ... }
  *    TS:  async login(username: string, password: string): Promise<void> { ... }
  */
 export class LoginPage extends BasePage {
-  // Property declarations — TS mein zaroori hai
+  // Property declarations — Important in TS
   readonly loginNavLink: Locator;
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
@@ -86,8 +86,8 @@ export class LoginPage extends BasePage {
   }
 
   async getWelcomeText(): Promise<string> {
-    // JS mein: return await this.welcomeMessage.textContent() ?? '';
-    // TS mein: same but TypeScript null check enforce karta hai
+    // In JS: return await this.welcomeMessage.textContent() ?? '';
+    // In TS: same but TypeScript enforces null check
     return (await this.welcomeMessage.textContent()) ?? '';
   }
 }

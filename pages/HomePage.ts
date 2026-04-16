@@ -1,8 +1,8 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 
-// TS ka powerful feature: Custom Type
-// Sirf ye 3 values allowed hain — kuch aur doge toh compile error aayega
+// TS powerful feature: Custom Type
+// Only these 3 values are allowed — anything else will cause a compile error
 type Category = 'phones' | 'laptops' | 'monitors';
 
 export class HomePage extends BasePage {
@@ -26,12 +26,12 @@ export class HomePage extends BasePage {
   }
 
   /**
-   * JS mein:  async selectCategory(category) { ... }
-   * TS mein:  async selectCategory(category: Category) { ... }
-   *
-   * Ab agar tum 'tablet' pass karo → TypeScript error dega compile time pe!
-   * JS mein runtime pe pata chalta — TS mein code likhte waqt hi pata chal jaata
-   */
+ * In JS:  async selectCategory(category) { ... }
+ * In TS:  async selectCategory(category: Category) { ... }
+ *
+ * Now if you pass 'tablet' → TypeScript will give error at compile time!
+ * In JS, you find out at runtime — in TS, you find out while writing the code
+ */
   async selectCategory(category: Category): Promise<void> {
     const categoryMap: Record<Category, Locator> = {
       phones: this.phonesCategory,

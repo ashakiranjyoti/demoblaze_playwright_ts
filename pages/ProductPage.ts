@@ -37,7 +37,7 @@ export class ProductPage extends BasePage {
       const dialog = await dialogPromise;
       await dialog.accept();
     } catch {
-      // Dialog nahi aaya — okay hai
+      // Dialog didn't appear — that's okay
     }
 
     await networkPromise;

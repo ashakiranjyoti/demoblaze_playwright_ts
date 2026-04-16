@@ -1,9 +1,9 @@
 /**
- * TypeScript mein interfaces use karte hain — ye type safety deta hai.
- * JS mein sirf object tha, TS mein shape define karte hain pehle.
+ * In TypeScript, we use interfaces — this provides type safety.
+ * In JS, it was just an object, in TS we define the shape first.
  */
 
-// Interface = object ka blueprint — kaise dikhega ye define karta hai
+// Interface = blueprint of an object — defines how it should look
 interface UserCredentials {
   username: string;
   password: string;
@@ -36,7 +36,7 @@ interface TestData {
   urls: { home: string; cart: string };
 }
 
-// Actual data — JS jaisa hi, but ab TypeScript type-check karega
+// Actual data — same as JS, but now TypeScript will type-check it
 const testData: TestData = {
   users: {
     validUser: {
@@ -79,8 +79,8 @@ const testData: TestData = {
   },
 };
 
-// TS mein export default ya named export use karte hain
-// JS mein: module.exports = testData
-// TS mein: export default testData
+// In TS, use export default or named exports
+// In JS: module.exports = testData
+// In TS: export default testData
 export default testData;
 export type { CheckoutData, UserCredentials };

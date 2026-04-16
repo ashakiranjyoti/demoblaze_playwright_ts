@@ -4,10 +4,10 @@ import { Page } from '@playwright/test';
  * JS vs TS difference:
  *
  * JS:  constructor(page) { this.page = page; }
- * TS:  protected page: Page;  ← property type declare karo
+ * TS:  protected page: Page;  ← declare property type first
  *      constructor(page: Page) { this.page = page; }
  *
- * 'protected' matlab: sirf is class aur iske child classes access kar sakti hain
+ * 'protected' means: only this class and its child classes can access
  */
 export class BasePage {
   protected page: Page;

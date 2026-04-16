@@ -1,11 +1,11 @@
-// JS mein: const { test, expect } = require('@playwright/test')
-// TS mein: import { test, expect } from '@playwright/test'
+// In JS : const { test, expect } = require('@playwright/test')
+// In TS : import { test, expect } from '@playwright/test'
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import testData from '../utils/testData';
 
 test.describe('Login Tests', () => {
-  let loginPage: LoginPage; // TS mein type declare karo
+  let loginPage: LoginPage; // Declare type in TS 
 
   test.beforeEach(async ({ page }) => {
     loginPage = new LoginPage(page);
@@ -54,7 +54,7 @@ test.describe('Login Tests', () => {
     await loginPage.usernameInput.waitFor({ state: 'visible' });
     await page.waitForTimeout(600);
 
-    // TS mein unused variable warning aati hai — underscore prefix se ignore karte hain
+    // TypeScript shows unused variable warning — use underscore prefix to ignore them
     let _dialogAppeared = false;
     page.once('dialog', async dialog => {
       _dialogAppeared = true;

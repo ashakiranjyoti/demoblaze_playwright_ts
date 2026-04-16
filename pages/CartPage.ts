@@ -70,8 +70,8 @@ export class CartPage extends BasePage {
     await this.page.goto('/#/cart');
     await this.page.waitForTimeout(4000);
 
-    // page.evaluate mein JS run hota hai browser context mein
-    // TS type annotation deta hai return type ke liye
+   // page.evaluate runs JS inside browser context
+   // TS type annotation provides the return type
     const result = await this.page.evaluate(async (): Promise<DeleteResult> => {
       const deleteLinks = document.querySelectorAll<HTMLAnchorElement>(
         '#tbodyid a[onclick*="deleteItem"]'

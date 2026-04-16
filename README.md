@@ -1,23 +1,21 @@
 # DemoBlaze Playwright — TypeScript
+# Industry-standard E2E test framework for DemoBlaze using Playwright + TypeScript
 
-Industry-standard E2E test framework for [DemoBlaze](https://www.demoblaze.com) using **Playwright + TypeScript**.
-
-## 🆚 JS se TS mein kya badla?
+## What changed from JS to TS?
 
 | Feature | JavaScript | TypeScript |
 |---|---|---|
-| Import | `require('./BasePage')` | `import { BasePage } from './BasePage'` |
-| Types | `@param {Page} page` (JSDoc) | `page: Page` (native) |
-| Properties | Constructor mein assign | Pehle declare, phir assign |
-| Return types | Implicit | `Promise<void>`, `Promise<string>` |
-| Custom types | Nahi | `type Category = 'phones' \| 'laptops'` |
-| Interfaces | Nahi | `interface CheckoutData { name: string; ... }` |
-| Error catching | `catch(e)` | `catch(e) { (e as Error).message }` |
-| Config | `.js` file | `.ts` file with native types |
+| Import | require('./BasePage') | import { BasePage } from './BasePage' |
+| Types | @param {Page} page (JSDoc) | page: Page (native) |
+| Properties | Assign in constructor | Declare first, then assign |
+| Return types | Implicit | Promise<void>, Promise<string> |
+| Custom types | NO | type Category = 'phones' | 'laptops' |
+| Interfaces | NO | interface CheckoutData { name: string; ... } |
+| Error catching | catch(e) | catch(e) { (e as Error).message } |
+| Config | .js file | .ts file with native types |
 
-## 📁 Project Structure
+## Project Structure
 
-```
 demoblaze-playwright-ts/
 ├── pages/
 │   ├── BasePage.ts
@@ -38,26 +36,28 @@ demoblaze-playwright-ts/
 ├── playwright.config.ts
 ├── tsconfig.json
 └── package.json
-```
 
-## 🚀 Setup & Run
+## Setup & Run
 
-```bash
+# Install dependencies
 npm install
+
+# Install Playwright browsers
 npx playwright install chromium
+
+# Run all tests
 npm test
 
-# Specific suites
+# Run specific suites
 npm run test:smoke
 npm run test:regression
 
-# Allure report
+# Generate Allure report
 npx allure serve allure-results
-```
 
-## 🏷️ Tags
+## Tags
 
 | Tag | Command |
 |---|---|
-| `@smoke` | `npm run test:smoke` |
-| `@regression` | `npm run test:regression` |
+| @smoke | npm run test:smoke |
+| @regression | npm run test:regression |
